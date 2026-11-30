@@ -3,6 +3,8 @@
   <img alt="Craig Baxter, Senior Software Engineer. React, TypeScript and Node.js: design systems, responsive game interfaces and full-stack products." src="assets/banner-light.png" width="100%">
 </picture>
 
+**[View my interactive CV →](https://craig-97.github.io/)**
+
 Senior Software Engineer specialising in React and TypeScript, delivering scalable front-end applications, shared design systems and full-stack software with Node.js, Express, GraphQL and MongoDB. Currently at [Incentive Games](https://www.incentivegames.com/), building the shared React design system, responsive front ends for every screen size, and reusable game frameworks.
 
 ### Stack
@@ -47,4 +49,4 @@ Senior Software Engineer specialising in React and TypeScript, delivering scalab
 
 ### Contact
 
-[LinkedIn](https://www.linkedin.com/in/craig-baxter/) · Scotland
+[Interactive CV](https://craig-97.github.io/) · [LinkedIn](https://www.linkedin.com/in/craig-baxter/) · Scotland
