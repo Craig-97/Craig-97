@@ -49,4 +49,4 @@ Senior Software Engineer specialising in React and TypeScript, delivering scalab
 
 ### Contact
 
-[Interactive CV](https://craig-97.github.io/) · [LinkedIn](https://www.linkedin.com/in/craig-baxter/) · Scotland
+[LinkedIn](https://www.linkedin.com/in/craig-baxter/)
