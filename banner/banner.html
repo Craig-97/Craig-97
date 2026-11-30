@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile banner</title>
+<style>
+  /* build.mjs swaps this line for the CV's embedded @font-face rules. */
+  /*FONTS*/
+
+  :root {
+    --text-primary: #1a1a1a;
+    --text-secondary: #374151;
+    --text-muted: #6b7280;
+    --accent: #4338ca;
+    --accent-secondary: #8a7f72;
+    --border: #d1d5db;
+    --display-family: "CB Serif Name";
+    --display: var(--display-family), Georgia, serif;
+    --body: "CB Sans", Arial, sans-serif;
+  }
+  /* GitHub's dark theme: lighter indigo and gold so they keep their contrast on #0d1117. */
+  :root[data-theme="dark"] {
+    --text-primary: #e6edf3;
+    --text-secondary: #c9d1d9;
+    --text-muted: #8b949e;
+    --accent: #8b8cf6;
+    --accent-secondary: #b3a899;
+    --border: #30363d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body {
+    font-family: var(--body);
+    color: var(--text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .banner {
+    position: relative;
+    z-index: 0;
+    width: 1000px;
+    padding: 8px 8px 4px;
+    overflow: hidden;
+  }
+  .decor { position: absolute; z-index: -1; pointer-events: none; }
+
+  .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .role { font-weight: 600; }
+  .name {
+    margin-top: 14px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 116px;
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+  }
+  .name span { display: block; }
+  .name .surname { display: inline-block; margin-left: 72px; padding-bottom: 0.12em; font-style: italic; }
+
+  .tagline-wrap { display: flex; gap: 22px; margin-bottom: 26px; }
+  .tagline-wrap::before { content: ""; flex: none; width: 1px; background: color-mix(in oklab, var(--accent) 50%, transparent); }
+  .tagline { width: 450px; font-size: 17px; line-height: 1.7; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="hero">
+    <div>
+      <p class="eyebrow role">Senior Software Engineer</p>
+      <h1 class="name"><span>Craig</span> <span class="surname" data-decor="hatch">Baxter</span></h1>
+    </div>
+    <div class="tagline-wrap">
+      <p class="tagline">React, TypeScript and Node.js: design systems, responsive game interfaces and full-stack products.</p>
+    </div>
+  </div>
+</div>
+<script>
+  // The CV's hatched surname shadow, drawn the same way (see the CV's decor script).
+  document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'light';
+  (async () => {
+    const SCALE = 4;
+    const root = getComputedStyle(document.documentElement);
+    const accent = root.getPropertyValue('--accent').trim();
+    await document.fonts.ready;
+
+    const hatchPattern = (ctx, size) => {
+      const p = Math.max(2, Math.round(size * SCALE));
+      const tile = document.createElement('canvas');
+      tile.width = tile.height = p;
+      const t = tile.getContext('2d');
+      t.strokeStyle = accent;
+      t.lineWidth = SCALE;
+      t.beginPath();
+      for (const k of [-p, 0, p]) { t.moveTo(k, 0); t.lineTo(k + p, p); }
+      t.stroke();
+      const pattern = ctx.createPattern(tile, 'repeat');
+      pattern.setTransform(new DOMMatrix().scale(1 / SCALE));
+      return pattern;
+    };
+
+    const el = document.querySelector('[data-decor="hatch"]');
+    const banner = el.closest('.banner');
+    const bannerBox = banner.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    const size = parseFloat(style.fontSize);
+    const font = `italic 400 ${size}px ${root.getPropertyValue('--display-family').trim()}`;
+    await document.fonts.load(font, el.textContent);
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'decor';
+    let ctx = canvas.getContext('2d');
+    const setup = () => { ctx.font = font; ctx.letterSpacing = style.letterSpacing; };
+    setup();
+    const m = ctx.measureText(el.textContent);
+    const ascent = m.fontBoundingBoxAscent, descent = m.fontBoundingBoxDescent, pad = size * 0.25;
+    const width = m.width + pad * 2, height = ascent + descent + pad * 2;
+    canvas.width = Math.ceil(width * SCALE);
+    canvas.height = Math.ceil(height * SCALE);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx = canvas.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+    setup();
+
+    const probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.append(probe);
+    const offset = size * 0.045;
+    const baselineX = box.left + parseFloat(style.paddingLeft) + offset;
+    const baselineY = probe.getBoundingClientRect().bottom + offset;
+    probe.remove();
+    ctx.fillStyle = hatchPattern(ctx, size * 0.065);
+    ctx.fillText(el.textContent, pad, pad + ascent);
+
+    canvas.style.left = `${baselineX - pad - bannerBox.left}px`;
+    canvas.style.top = `${baselineY - ascent - pad - bannerBox.top}px`;
+    banner.append(canvas);
+    document.documentElement.dataset.decorReady = 'true';
+  })();
+</script>
+</body>
+</html>
