@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img alt="Craig Baxter, Senior Software Engineer. React, TypeScript and Node.js: design systems, responsive game interfaces and full-stack products." src="assets/banner-light.png" width="100%">
+  <img alt="Craig Baxter, Senior Software Engineer. React, TypeScript and Node.js: design systems, responsive interfaces and full-stack products." src="assets/banner-light.png" width="100%">
 </picture>
 
 **[View my interactive CV →](https://craig-97.github.io/)**
